@@ -1,0 +1,22 @@
+# Validated on: Ubuntu 26.04, Python 3.12.16, i9-14900HX + RTX 4060 Laptop (driver 620.73.04)
+# Install:  uv pip install -r requirements.txt
+# Keep YOLO_AUTOINSTALL=false during export, otherwise Ultralytics may upgrade
+# onnxruntime-gpu to a CUDA 13 build and break the CUDA 12 environment.
+
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# Training / inference
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+ultralytics==8.4.230
+
+# Pinned because synthetic dataset images depend on their rendering/resampling behavior
+numpy==2.5.4
+pillow==13.0.0
+
+# Export / deployment
+onnx==1.21.0
+onnxslim==0.1.99
+# Must stay on the CUDA 12 build; 1.24+ requires CUDA 13 runtime libraries
+onnxruntime-gpu==1.22.0
+tensorrt-cu12==11.5.0.63

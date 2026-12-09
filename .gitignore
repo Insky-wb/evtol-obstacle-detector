@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.python-version
+
+# Training / inference / export outputs
+runs/
+*.cache
+
+# Model weights and exported models (large binaries)
+*.pt
+*.onnx
+*.engine
+
+# Dataset is reproducible via scripts/make_dataset.py
+datasets/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
