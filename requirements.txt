@@ -9,6 +9,7 @@
 torch==2.11.0+cu128
 torchvision==0.26.0+cu128
 ultralytics==8.4.230
+lap>=0.5.12  # ByteTrack association
 
 # Pinned because synthetic dataset images depend on their rendering/resampling behavior
 numpy==2.5.4

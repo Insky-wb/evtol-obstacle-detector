@@ -25,7 +25,7 @@ uv venv --python 3.12 .venv
 # PyTorch CUDA 12.8 版 + Ultralytics
 uv pip install --python .venv/bin/python torch torchvision \
   --index-url https://download.pytorch.org/whl/cu128
-uv pip install --python .venv/bin/python ultralytics
+uv pip install --python .venv/bin/python ultralytics "lap>=0.5.12"
 
 # 部署链（注意 onnxruntime-gpu 必须用 1.22.0，见 FAQ）
 uv pip install --python .venv/bin/python onnx onnxslim "onnxruntime-gpu==1.22.0" tensorrt-cu12
@@ -113,6 +113,15 @@ python predict.py
 ```
 
 加载 `best.pt`，对 60 张验证图逐张检测，把画了框和类别/置信度的结果图存到 `runs/predict/val/`。打开几张看看框得准不准，这是判断"模型到底学没学会"最直观的方式。
+
+对连续画面，可以加 `--track` 启用 ByteTrack：
+
+```bash
+python predict.py --source video.mp4 --track --trail-length 30
+python predict.py --source 0 --track  # 本机摄像头；也可把 0 换成 RTSP 地址
+```
+
+跟踪视频会保存到 `runs/predict/track*/`。检测框会显示跟踪 ID、类别和置信度，轨迹连接最近 30 帧内同一 ID 的框中心。轨迹是图像中的像素路径，不是实际飞行坐标。跟踪模式的默认检测阈值为 0.10，普通检测仍为 0.25；可用 `--conf` 覆盖。
 
 ### 第 4 步：导出部署格式并测延迟
 
